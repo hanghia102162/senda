@@ -36,10 +36,10 @@
           <label class="text-[11px] font-bold uppercase tracking-wider text-gray-400"
             >Password</label
           >
-          <a
-            href="#"
+          <router-link
+            to="/auth/forgot-password"
             class="text-xs font-semibold text-emerald-700 hover:text-emerald-800 transition"
-            >Forgot Password?</a
+            >Forgot Password?</router-link
           >
         </div>
         <div class="relative flex items-center">
@@ -112,7 +112,9 @@
     <!-- Đăng ký tài khoản mới -->
     <p class="text-xs text-center text-slate-500 font-light mt-8">
       New to the garden?
-      <a href="#" class="font-bold text-emerald-700 hover:underline">Create an account</a>
+      <router-link to="/auth/register" class="font-bold text-emerald-700 hover:underline"
+        >Create an account</router-link
+      >
     </p>
 
     <!-- Footer chính sách pháp lý -->

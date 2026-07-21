@@ -9,6 +9,9 @@ import ProductDetailView from '@/components/views/client/ProductDetailView.vue'
 
 import AuthLayout from '@/layouts/AuthLayout.vue'
 import LoginView from '@/components/views/auth/LoginView.vue'
+import RegisterView from '@/components/views/auth/RegisterView.vue'
+import ForgotPasswordView from '@/components/views/auth/ForgotPasswordView.vue'
+import ResetPasswordView from '@/components/views/auth/ResetPasswordView.vue'
 
 import { useAuthStore } from '@/modules/auth/stores/auth.store.ts'
 
@@ -52,13 +55,28 @@ const router = createRouter({
       ],
     },
     {
-      path: '/login',
+      path: '/auth',
       component: AuthLayout,
       children: [
         {
-          path: '/',
+          path: 'login',
           name: 'LoginView',
           component: LoginView,
+        },
+        {
+          path: 'register',
+          name: 'RegisterView',
+          component: RegisterView,
+        },
+        {
+          path: 'forgot-password',
+          name: 'forgot-password',
+          component: ForgotPasswordView,
+        },
+        {
+          path: 'reset-password',
+          name: 'reset-password',
+          component: ResetPasswordView,
         },
       ],
     },
@@ -67,10 +85,23 @@ const router = createRouter({
 router.beforeEach((to) => {
   const authStore = useAuthStore()
 
-  if (!authStore.isAuthenticated && to.path !== '/login') {
-    return '/login'
+  if (
+    !authStore.isAuthenticated &&
+    to.path !== '/auth/login' &&
+    to.path !== '/auth/register' &&
+    to.path !== '/auth/forgot-password' &&
+    to.path !== '/auth/reset-password'
+  ) {
+    return '/auth/login'
   }
-  if (authStore.isAuthenticated && to.path === '/login') {
+
+  if (
+    authStore.isAuthenticated &&
+    (to.path === '/auth/login' ||
+      to.path === '/auth/register' ||
+      to.path === '/auth/forgot-password' ||
+      to.path === '/auth/reset-password')
+  ) {
     return '/'
   }
 })
