@@ -1,10 +1,10 @@
 <template>
   <!-- Đồng bộ khoảng cách lề px-6 md:px-12 lg:px-24 chuẩn với các phần trước -->
-  <section class="bg-[#f7f7ef] py-16 px-6 md:px-12 lg:px-24">
+  <section class="bg-[#f7f7ef] py-12 lg:py-16 px-4 md:px-12 lg:px-24">
     <div class="max-w-5xl mx-auto">
       <!-- Khung bo góc với nền Gradient mờ nhẹ theo thiết kế -->
       <div
-        class="bg-gradient-to-br from-[#e8efe9] via-[#f1f6f2] to-[#eaebe4] rounded-3xl p-8 md:p-12 lg:p-16 text-center shadow-sm border border-[#e1e6e2]/40"
+        class="bg-gradient-to-br from-[#e8efe9] via-[#f1f6f2] to-[#eaebe4] rounded-3xl p-6 sm:p-8 md:p-12 lg:p-16 text-center shadow-sm border border-[#e1e6e2]/40"
       >
         <!-- Tiêu đề chính -->
         <h2 class="text-2xl md:text-3xl font-bold text-[#0f4c3a] tracking-wide mb-4">

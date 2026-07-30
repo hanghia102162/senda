@@ -1,44 +1,74 @@
 <template>
-  <div class="text-[#0f4c3a]">
-    <!-- Breadcrumb / Thẻ phân loại -->
-    <span
-      class="inline-block bg-emerald-100 text-emerald-800 text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded mb-4"
-    >
-      Botany & Care
-    </span>
+  <div class="space-y-6 text-slate-800">
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-2 text-xs text-slate-500 font-medium">
+      <router-link to="/" class="hover:text-emerald-800 transition">Trang chủ</router-link>
+      <span>/</span>
+      <router-link to="/blog" class="hover:text-emerald-800 transition">Cẩm nang</router-link>
+      <span>/</span>
+      <span class="text-slate-800 font-semibold line-clamp-1">{{ post.title }}</span>
+    </nav>
 
-    <!-- Tiêu đề lớn -->
-    <h1 class="text-3xl md:text-4xl font-extrabold leading-tight max-w-3xl mb-6">
-      Nghệ thuật tưới nước: <br />
-      <span class="italic text-emerald-700 font-serif">Bao nhiêu là đủ?</span>
-    </h1>
-
-    <!-- Thông tin tác giả & Metadata -->
-    <div
-      class="flex flex-wrap items-center gap-6 text-xs text-gray-500 border-b border-gray-200 pb-6 mb-8"
-    >
-      <div class="flex items-center gap-2.5">
-        <img
-          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100"
-          alt="Minh Anh"
-          class="w-9 h-9 rounded-full object-cover border border-emerald-100"
-        />
-        <div>
-          <p class="font-bold text-[#0f4c3a]">Minh Anh (Sen Đá Viên)</p>
-          <p class="text-[10px] font-light">Horticulturist Specialist</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-1"><span>📅</span> 24 Tháng 10, 2024</div>
-      <div class="flex items-center gap-1"><span>⏱️</span> 8 phút đọc</div>
+    <!-- Category Tag Badge -->
+    <div>
+      <span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-900 border border-emerald-900/10 text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
+        <Sparkles class="w-3.5 h-3.5 text-emerald-700" />
+        {{ post.category }}
+      </span>
     </div>
 
-    <!-- Ảnh đại diện bài viết -->
-    <div class="rounded-3xl overflow-hidden aspect-[16/9] bg-gray-100 shadow-sm mb-12">
+    <!-- Main Title -->
+    <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight tracking-tight">
+      {{ post.title }}
+    </h1>
+
+    <p v-if="post.subtitle" class="text-sm sm:text-base text-slate-600 font-normal leading-relaxed italic">
+      {{ post.subtitle }}
+    </p>
+
+    <!-- Author & Metadata Row -->
+    <div class="flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500 border-y border-slate-200/80 py-4">
+      <div class="flex items-center gap-3">
+        <img
+          :src="post.author.avatar"
+          :alt="post.author.name"
+          class="w-10 h-10 rounded-full object-cover border border-emerald-100 shadow-xs"
+        />
+        <div>
+          <p class="font-bold text-slate-900 text-xs sm:text-sm">{{ post.author.name }}</p>
+          <p class="text-[11px] text-slate-500 font-normal">{{ post.author.role }}</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 text-xs font-medium">
+        <span class="flex items-center gap-1.5">
+          <Calendar class="w-3.5 h-3.5 text-slate-400" />
+          {{ post.published_at }}
+        </span>
+        <span>•</span>
+        <span class="flex items-center gap-1.5">
+          <Clock class="w-3.5 h-3.5 text-slate-400" />
+          {{ post.read_time }} phút đọc
+        </span>
+      </div>
+    </div>
+
+    <!-- Article Featured Image -->
+    <div class="rounded-3xl overflow-hidden aspect-[16/9] sm:aspect-[21/9] bg-slate-100 shadow-md relative">
       <img
-        src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200"
-        alt="Nghệ thuật tưới nước sen đá"
+        :src="post.image"
+        :alt="post.title"
         class="w-full h-full object-cover"
       />
     </div>
   </div>
 </template>
+
+<script setup lang="ts">
+import type { BlogPost } from '@/data/blogs'
+import { Sparkles, Calendar, Clock } from '@lucide/vue'
+
+defineProps({
+  post: { type: Object as () => BlogPost, required: true },
+})
+</script>

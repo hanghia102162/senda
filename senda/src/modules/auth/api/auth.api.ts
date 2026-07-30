@@ -42,6 +42,10 @@ export class AuthService {
   }
 
   static async logout() {
-    await httpService.post(AUTH_URL.LOGOUT)
+    try {
+      await httpService.post(AUTH_URL.LOGOUT)
+    } catch (error) {
+      console.warn('Backend logout warning (token expired or cleared):', error)
+    }
   }
 }

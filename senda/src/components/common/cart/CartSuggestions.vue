@@ -1,55 +1,73 @@
 <template>
-  <div class="text-[#0f4c3a]">
-    <div class="flex justify-between items-end mb-6 border-b border-gray-200/60 pb-4">
+  <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-6">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
       <div>
-        <h3 class="text-sm font-semibold tracking-wide text-gray-400 uppercase">
-          Complete the Garden
+        <h3 class="text-xs font-bold tracking-wider text-slate-400 uppercase flex items-center gap-1.5">
+          <Sparkles class="w-4 h-4 text-amber-500" />
+          <span>Sản Phẩm Gợi Ý Mua Kèm</span>
         </h3>
-        <p class="text-xs text-gray-500 font-light mt-0.5">
-          Curated essentials for your new companions.
+        <p class="text-xs text-slate-500 font-normal mt-0.5">
+          Phụ kiện và chậu trồng chuyên dụng cho cây sen đá của bạn.
         </p>
       </div>
-      <a
-        href="#"
-        class="text-xs font-semibold text-[#0f4c3a] hover:text-orange-600 transition underline underline-offset-4 whitespace-nowrap"
+      <router-link
+        to="/store"
+        class="text-xs font-bold text-emerald-800 hover:text-emerald-900 transition flex items-center gap-1"
       >
-        Shop All Accessories
-      </a>
+        <span>Xem tất cả</span>
+        <ArrowRight class="w-3.5 h-3.5" />
+      </router-link>
     </div>
 
-    <!-- Danh sách lưới sản phẩm gợi ý -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
-      <div v-for="item in suggestions" :key="item.id" class="group cursor-pointer">
-        <!-- Khung ảnh có nút thêm nhanh vào giỏ -->
-        <div class="relative aspect-square rounded-2xl overflow-hidden bg-gray-50 mb-3">
+    <!-- Suggested Products Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div
+        v-for="item in suggestions"
+        :key="item.id"
+        class="bg-slate-50/60 border border-slate-200/60 rounded-2xl p-3 sm:p-4 hover:bg-white hover:border-emerald-800/40 hover:shadow-lg transition duration-300 group flex flex-col justify-between"
+      >
+        <!-- Product Thumbnail with Quick Add Button -->
+        <div class="relative aspect-square rounded-xl overflow-hidden bg-slate-100 mb-3">
           <img
             :src="item.image"
             :alt="item.name"
-            class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
           />
           <button
-            class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-[#0f4c3a] hover:bg-[#0c3d2e] text-white shadow-sm flex items-center justify-center text-sm transition transform active:scale-95"
+            type="button"
+            @click="$emit('add-suggestion', item)"
+            class="absolute bottom-2 right-2 p-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white shadow-md transition transform active:scale-95 cursor-pointer flex items-center gap-1 text-[11px] font-bold"
+            title="Thêm nhanh vào giỏ"
           >
-            🛒
+            <Plus class="w-3.5 h-3.5" />
+            <span class="hidden sm:inline">Thêm</span>
           </button>
         </div>
-        <!-- Tên và giá -->
-        <h4 class="text-sm font-semibold truncate group-hover:text-orange-600 transition">
-          {{ item.name }}
-        </h4>
-        <p class="text-xs font-bold text-gray-500 mt-0.5">{{ formatPrice(item.price) }}đ</p>
+
+        <!-- Name & Price -->
+        <div class="space-y-1">
+          <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate group-hover:text-emerald-800 transition">
+            {{ item.name }}
+          </h4>
+          <p class="text-xs font-extrabold text-emerald-950">{{ formatPrice(item.price) }}đ</p>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
+import { Sparkles, ArrowRight, Plus } from '@lucide/vue'
+
 defineProps({
   suggestions: {
-    type: Array,
+    type: Array as () => any[],
     required: true,
   },
 })
 
-const formatPrice = (value) => new Intl.NumberFormat('vi-VN').format(value)
+defineEmits(['add-suggestion'])
+
+const formatPrice = (value: number) => new Intl.NumberFormat('vi-VN').format(value)
 </script>
+

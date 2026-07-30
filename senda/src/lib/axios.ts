@@ -51,7 +51,8 @@ export const setupAxiosInterceptors = (pinia: Pinia) => {
         !originalRequest ||
         originalRequest._retry ||
         originalRequest.url?.includes('/auth/login') ||
-        originalRequest.url?.includes('/auth/refresh')
+        originalRequest.url?.includes('/auth/refresh') ||
+        originalRequest.url?.includes('/auth/logout')
       ) {
         return Promise.reject(error)
       }

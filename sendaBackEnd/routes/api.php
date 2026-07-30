@@ -1,6 +1,10 @@
 <?php
 
-use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Auth\ResetPasswordController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -9,11 +13,11 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::prefix('auth')->group(function () {
-    Route::post('/login', [AuthController::class, 'login']);
-    Route::post('/register',[AuthController::class,'register']);
+    Route::post('/login', LoginController::class);
+    Route::post('/register', RegisterController::class);
     Route::middleware('auth:api')->group(function () {
-        Route::post('/logout', [AuthController::class, 'logout']);
+        Route::post('/logout', LogoutController::class);
     });
-    Route::post('/forgot',[AuthController::class,'forgotPassword']);
-    Route::post('reset-password',[AuthController::class,'resetPassword']);
+    Route::post('/forgot', ForgotPasswordController::class);
+    Route::post('/reset-password', ResetPasswordController::class);
 });

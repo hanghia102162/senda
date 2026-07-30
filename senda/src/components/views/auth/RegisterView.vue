@@ -1,4 +1,25 @@
+<template>
+  <section class="grid grid-cols-1 lg:grid-cols-12 min-h-screen bg-[#f8faf7] text-slate-800 selection:bg-emerald-600 selection:text-white">
+    <!-- Cột 1: Banner nghệ thuật (Bên trái) -->
+    <div class="hidden lg:block lg:col-span-5 xl:col-span-6 relative">
+      <LoginHero />
+    </div>
+
+    <!-- Cột 2: Khối Form đăng ký chính (Bên phải) -->
+    <div class="lg:col-span-7 xl:col-span-6 flex items-center justify-center p-4 sm:p-8 lg:p-12 relative overflow-hidden bg-white lg:bg-[#f8faf7]">
+      <!-- Background Decorative Blur Glows -->
+      <div class="absolute -top-32 -right-32 w-96 h-96 bg-emerald-100/60 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-teal-100/60 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="w-full max-w-md relative z-10">
+        <RegisterForm @register-submit="handleRegister" />
+      </div>
+    </div>
+  </section>
+</template>
+
 <script setup lang="ts">
+import LoginHero from '../../common/auth/login/LoginHero.vue'
 import RegisterForm from '../../common/auth/register/RegisterForm.vue'
 import { AuthService } from '@/modules/auth/api/auth.api'
 import { useRouter } from 'vue-router'
@@ -8,42 +29,12 @@ const router = useRouter()
 
 const handleRegister = async (credentials: RegisterSchema) => {
   try {
-    console.log('Đã vào handleRegister', credentials)
-
     const payload = await AuthService.register(credentials)
-
-    console.log(payload)
-
+    console.log('Đăng ký thành công:', payload)
     router.push('/auth/login')
   } catch (error) {
-    console.error(error)
+    console.error('Lỗi khi đăng ký:', error)
   }
 }
 </script>
 
-<template>
-  <div class="min-h-screen w-full flex flex-col md:flex-row bg-[#fafcfa]">
-    <!-- Phần bên TRÁI: Banner Ảnh nền Sen Đá -->
-    <div
-      class="w-full md:w-[45%] lg:w-[40%] bg-cover bg-center relative hidden md:block min-h-screen"
-      style="
-        background-image: url('https://images.unsplash.com/photo-1545241047-6083a3684587?q=80&w=1000');
-      "
-    >
-      <!-- Lớp phủ mờ (Overlay) nếu cần text đè lên -->
-      <div class="absolute inset-0 bg-black/10 flex flex-col justify-end p-12 text-white">
-        <h1 class="text-4xl font-bold mb-4 drop-shadow-md">Sen Đá Garden</h1>
-        <p class="text-sm opacity-90 drop-shadow-sm">
-          Create your own sanctuary of stillness. Join our community of plant lovers.
-        </p>
-      </div>
-    </div>
-
-    <!-- Phần bên PHẢI: Khối điền Form -->
-    <div
-      class="w-full md:w-[55%] lg:w-[60%] flex items-center justify-center overflow-y-auto py-10"
-    >
-      <RegisterForm @register-submit="handleRegister" />
-    </div>
-  </div>
-</template>

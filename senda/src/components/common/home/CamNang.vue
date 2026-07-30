@@ -1,5 +1,5 @@
 <template>
-  <section class="bg-[#f7f7ef] py-16 px-6 md:px-12 overflow-hidden">
+  <section class="bg-[#f7f7ef] py-12 lg:py-16 px-4 md:px-12 lg:px-24 overflow-hidden">
     <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
       <!-- KHỐI BÊN TRÁI: Nội dung chữ & Các bài viết -->
       <div class="lg:col-span-5 flex flex-col justify-center">
@@ -64,7 +64,7 @@
 
           <!-- Khối text quote hiệu ứng kính mờ (Glassmorphism) đè lên ảnh -->
           <div
-            class="absolute bottom-[-20px] left-[-20px] md:left-[-40px] max-w-[280px] bg-white/70 backdrop-blur-md p-5 rounded-2xl shadow-lg border border-white/40"
+            class="absolute bottom-4 left-4 right-4 md:bottom-[-20px] md:left-[-40px] md:right-auto md:max-w-[280px] bg-white/80 md:bg-white/70 backdrop-blur-md p-5 rounded-2xl shadow-lg border border-white/40"
           >
             <p class="text-sm italic font-medium text-[#2d4d3c] leading-relaxed mb-2">
               "Cây cối là những người bạn lặng lẽ, mang lại sự chữa lành diệu kỳ."

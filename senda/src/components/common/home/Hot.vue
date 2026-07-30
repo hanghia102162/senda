@@ -1,6 +1,6 @@
 <template>
   <!-- Đồng bộ padding px-6 md:px-12 lg:px-24 giống hệt component cẩm nang -->
-  <section class="bg-[#f7f7ef] py-16 px-6 md:px-12 lg:px-24">
+  <section class="bg-[#f7f7ef] py-12 lg:py-16 px-4 md:px-12 lg:px-24">
     <div class="max-w-7xl mx-auto">
       <!-- Header: Tối ưu responsive tự động xuống hàng trên mobile -->
       <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-10 gap-4">

@@ -6,29 +6,17 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('product_essentials', function (Blueprint $table) {
-        $table->id();
-
-        $table->foreignId('product_id')
-            ->constrained()
-            ->cascadeOnDelete();
-
-        $table->string('icon', 50);
-
-        $table->string('label', 100);
-
-        $table->timestamps();
-    });
+            $table->id();
+            $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
+            $table->string('icon');
+            $table->string('label');
+            $table->timestamps();
+        });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('product_essentials');

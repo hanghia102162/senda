@@ -1,12 +1,12 @@
 <template>
   <!-- Đồng bộ khoảng cách lề px-6 md:px-12 lg:px-24 chuẩn với các khối trên -->
-  <section class="bg-[#0f4c3a] text-white py-20 px-6 md:px-12 lg:px-24 text-center">
+  <section class="bg-[#0f4c3a] text-white py-12 lg:py-20 px-4 md:px-12 lg:px-24 text-center">
     <div class="max-w-7xl mx-auto">
       <!-- Biểu tượng dấu nháy kép (Dạng text font đặc biệt hoặc thẻ svg) -->
       <div class="text-4xl font-serif text-[#fca34d] opacity-80 leading-none mb-4">“”</div>
 
       <!-- Tiêu đề chính -->
-      <h2 class="text-3xl md:text-4xl font-semibold mb-16 tracking-wide">
+      <h2 class="text-2xl md:text-4xl font-semibold mb-10 md:mb-16 tracking-wide">
         Khách hàng nói gì về chúng tôi
       </h2>
 

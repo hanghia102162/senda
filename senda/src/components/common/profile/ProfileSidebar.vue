@@ -1,58 +1,93 @@
 <template>
-  <div
-    class="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm flex flex-col items-center text-[#0f4c3a]"
-  >
-    <!-- Avatar & Tên -->
-    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-orange-200/60 mb-3">
-      <img
-        src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200"
-        alt="Avatar"
-        class="w-full h-full object-cover"
-      />
-    </div>
-    <h3 class="text-lg font-bold">Lê Minh Anh</h3>
-    <p class="text-xs text-gray-400 font-medium mb-8">Thành viên Bạc</p>
+  <div class="bg-white rounded-3xl p-5 lg:p-6 border border-slate-200/80 shadow-xs flex flex-col items-center text-slate-800 space-y-6">
+    <!-- User Avatar & VIP Status -->
+    <div class="flex flex-col items-center text-center w-full pb-4 border-b border-slate-100">
+      <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-tr from-amber-400 via-emerald-600 to-teal-800 shadow-md">
+        <img
+          src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&q=80"
+          alt="Lê Minh Anh"
+          class="w-full h-full object-cover rounded-full border-2 border-white"
+        />
+        <div class="absolute bottom-0 right-0 p-1 bg-amber-500 text-white rounded-full shadow-sm border-2 border-white" title="Thành Viên Vàng">
+          <Crown class="w-3.5 h-3.5" />
+        </div>
+      </div>
 
-    <!-- Danh sách Menu chức năng -->
-    <div class="w-full space-y-2">
+      <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-3">Lê Minh Anh</h3>
+      <div class="mt-1 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold uppercase tracking-wider">
+        <span>Thành Viên Vàng (VIP)</span>
+      </div>
+    </div>
+
+    <!-- Navigation Menu Items -->
+    <div class="w-full flex lg:flex-col overflow-x-auto lg:overflow-visible gap-1.5 pb-1 lg:pb-0 hide-scrollbar">
       <button
         v-for="item in menuItems"
         :key="item.id"
-        @click="activeTab = item.id"
+        type="button"
+        @click="changeTab(item.id)"
         :class="[
-          'w-full flex items-center gap-3 px-5 py-3.5 rounded-xl text-sm font-medium transition duration-200',
-          activeTab === item.id
-            ? 'bg-[#fca34d]/20 text-[#a37c5c] font-semibold'
-            : 'text-[#0f4c3a] hover:bg-gray-50',
+          'flex-shrink-0 lg:w-full flex items-center justify-center lg:justify-start gap-3 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer border lg:border-none',
+          modelValue === item.id
+            ? 'bg-emerald-800 text-white shadow-md shadow-emerald-900/10'
+            : 'text-slate-600 bg-slate-50 lg:bg-transparent border-slate-200/80 hover:bg-slate-100 hover:text-slate-900',
         ]"
       >
-        <span class="text-base">{{ item.icon }}</span>
-        <span>{{ item.label }}</span>
+        <component :is="item.icon" class="w-4 h-4 shrink-0" />
+        <span class="whitespace-nowrap">{{ item.label }}</span>
       </button>
     </div>
 
-    <!-- Nút Đăng xuất -->
-    <button
-      @click="handleLogout"
-      class="w-full mt-10 border border-red-200 text-red-600 hover:bg-red-50 font-medium text-xs uppercase tracking-wider py-3.5 rounded-xl flex items-center justify-center gap-2 transition duration-200"
-    >
-      <span>🚪</span> Đăng xuất
-    </button>
+    <!-- Logout Button -->
+    <div class="w-full pt-4 border-t border-slate-100">
+      <button
+        type="button"
+        @click="handleLogout"
+        class="w-full border border-rose-200/80 text-rose-600 hover:bg-rose-50 font-bold text-xs uppercase tracking-wider py-3 rounded-xl flex items-center justify-center gap-2 transition duration-200 cursor-pointer active:scale-[0.98]"
+      >
+        <LogOut class="w-4 h-4" />
+        <span>Đăng xuất</span>
+      </button>
+    </div>
   </div>
 </template>
 
-<script setup>
-import { ref } from 'vue'
+<script setup lang="ts">
+import { User, ShoppingBag, Heart, Settings, LogOut, Crown } from '@lucide/vue'
 
-const emit = defineEmits(['logout'])
+const props = defineProps({
+  modelValue: {
+    type: String,
+    default: 'profile',
+  },
+})
+
+const emit = defineEmits(['logout', 'update:modelValue', 'tab-change'])
+
 const handleLogout = () => {
   emit('logout')
 }
+
+const changeTab = (id: string) => {
+  emit('update:modelValue', id)
+  emit('tab-change', id)
+}
+
 const menuItems = [
-  { id: 'profile', label: 'Hồ sơ cá nhân', icon: '👤' },
-  { id: 'orders', label: 'Lịch sử đơn hàng', icon: '⏳' },
-  { id: 'favorites', label: 'Cây yêu thích', icon: '💚' },
-  { id: 'notifications', label: 'Thông báo', icon: '🔔' },
-  { id: 'settings', label: 'Thiết lập tài khoản', icon: '⚙️' },
+  { id: 'profile', label: 'Hồ sơ cá nhân', icon: User },
+  { id: 'orders', label: 'Lịch sử đơn hàng', icon: ShoppingBag },
+  { id: 'favorites', label: 'Cây yêu thích', icon: Heart },
+  { id: 'settings', label: 'Thiết lập tài khoản', icon: Settings },
 ]
 </script>
+
+<style scoped>
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+</style>
+
